@@ -1,0 +1,641 @@
+
+/* =====================================
+   WEEKEND WHEELS - SHOPPING CART
+===================================== */
+
+.ww-cart-page {
+  min-height: 100vh;
+  padding: 22px 2.2%;
+  background: #f4f6f8;
+  color: #252525;
+  font-family: "Inter", sans-serif;
+  box-sizing: border-box;
+}
+
+/* BREADCRUMB */
+
+.ww-cart-breadcrumb {
+  font-size: 9px;
+  color: #888;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.ww-cart-breadcrumb strong {
+  color: #222;
+}
+
+/* PAGE HEADING */
+
+.ww-cart-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.ww-cart-heading p {
+  color: #ff571b;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin: 0 0 5px;
+}
+
+.ww-cart-heading h1 {
+  font-size: 23px;
+  font-weight: 950;
+  margin: 0 0 5px;
+  letter-spacing: -0.5px;
+}
+
+.ww-cart-heading span {
+  font-size: 10px;
+  color: #777;
+}
+
+.ww-cart-status {
+  background: #edf8f1;
+  padding: 9px 12px;
+  border-radius: 4px;
+  font-size: 9px;
+  color: #555;
+  white-space: nowrap;
+}
+
+.ww-cart-status span {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #27ae60;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+/* =====================================
+   MAIN CART LAYOUT
+===================================== */
+
+.ww-cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.ww-cart-left {
+  min-width: 0;
+}
+
+/* =====================================
+   BIKE CARD
+===================================== */
+
+.ww-cart-bike {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 15px;
+  background: #ffffff;
+  padding: 13px;
+  margin-bottom: 14px;
+  border: 1px solid #e9e9e9;
+  border-radius: 6px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+}
+
+.ww-cart-bike-image {
+  position: relative;
+  height: 125px;
+  background: #f5f5f5;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.ww-cart-bike-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ww-cart-bike-image span {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  padding: 4px 6px;
+  background: #eaf8ef;
+  color: #219653;
+  font-size: 7px;
+  font-weight: 900;
+  border-radius: 3px;
+}
+
+/* BIKE DETAILS */
+
+.ww-cart-bike-details {
+  min-width: 0;
+  position: relative;
+}
+
+.ww-cart-bike-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ww-cart-category {
+  color: #999;
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin: 2px 0 5px;
+}
+
+.ww-cart-bike-top h2 {
+  font-size: 12px;
+  font-weight: 900;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.ww-cart-bike-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.ww-cart-bike-price strong {
+  color: #222;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.ww-cart-bike-price span {
+  color: #888;
+  font-size: 9px;
+  margin-top: 3px;
+}
+
+/* DATE DETAILS */
+
+.ww-cart-date-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: #f8f9fa;
+  padding: 9px;
+  margin-top: 13px;
+  border-radius: 3px;
+}
+
+.ww-cart-date-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ww-cart-date-details span {
+  color: #999;
+  font-size: 7px;
+  font-weight: 800;
+}
+
+.ww-cart-date-details strong {
+  color: #333;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* BIKE ACTIONS */
+
+.ww-cart-bike-actions {
+  display: flex;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.ww-cart-bike-actions button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #ff571b;
+  font-size: 8px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.ww-cart-bike-actions button:hover {
+  text-decoration: underline;
+}
+
+.ww-cart-bike-actions .ww-remove-bike {
+  color: #777;
+}
+
+.ww-cart-bike-id {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: #aaa;
+  font-size: 7px;
+}
+
+/* =====================================
+   EDIT DATES
+===================================== */
+
+.ww-cart-date-editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #eee;
+  padding: 18px;
+  margin-bottom: 15px;
+}
+
+.ww-cart-date-editor h3 {
+  width: 100%;
+  font-size: 12px;
+  margin: 0;
+}
+
+.ww-cart-date-editor div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ww-cart-date-editor label {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.ww-cart-date-editor input {
+  padding: 9px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.ww-cart-date-editor button {
+  padding: 10px 16px;
+  border: none;
+  background: #ff571b;
+  color: white;
+  font-size: 9px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* =====================================
+   CART BOTTOM BUTTONS
+===================================== */
+
+.ww-cart-bottom-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0;
+}
+
+.ww-cart-bottom-actions button {
+  padding: 10px 13px;
+  background: #fff;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  color: #333;
+  font-size: 8px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.ww-cart-bottom-actions button:hover {
+  border-color: #ff571b;
+  color: #ff571b;
+}
+
+.ww-cart-bottom-actions .ww-empty-cart-btn {
+  border: none;
+  background: transparent;
+  color: #ff571b;
+}
+
+/* =====================================
+   BENEFITS
+===================================== */
+
+.ww-cart-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  background: #edf0f2;
+  padding: 14px;
+  border-radius: 5px;
+}
+
+.ww-cart-benefits div {
+  position: relative;
+  padding-left: 25px;
+}
+
+.ww-cart-benefits div > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #ff571b;
+  background: #fff;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: 10px;
+}
+
+.ww-cart-benefits strong {
+  display: block;
+  color: #333;
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.ww-cart-benefits p {
+  color: #888;
+  font-size: 8px;
+  line-height: 1.5;
+  margin: 5px 0 0;
+}
+
+/* =====================================
+   RENTAL SUMMARY
+===================================== */
+
+.ww-cart-summary {
+  background: #ffffff;
+  padding: 17px;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.ww-summary-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.ww-summary-heading h2 {
+  font-size: 11px;
+  font-weight: 950;
+  margin: 0;
+}
+
+.ww-summary-heading span {
+  background: #f1f1f1;
+  padding: 5px 7px;
+  color: #777;
+  font-size: 7px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* SUMMARY ROWS */
+
+.ww-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+  color: #777;
+  font-size: 9px;
+}
+
+.ww-summary-row strong {
+  color: #333;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.ww-summary-divider {
+  border-top: 1px dashed #ddd;
+  margin: 16px 0;
+}
+
+/* COUPON */
+
+.ww-coupon {
+  margin: 16px 0;
+}
+
+.ww-coupon label {
+  display: block;
+  color: #ff571b;
+  font-size: 8px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.ww-coupon div {
+  display: flex;
+  gap: 6px;
+}
+
+.ww-coupon input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  outline: none;
+  font-size: 9px;
+}
+
+.ww-coupon input:focus {
+  border-color: #ff571b;
+}
+
+.ww-coupon button {
+  padding: 0 11px;
+  border: none;
+  background: #333;
+  color: white;
+  font-size: 8px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.ww-coupon p {
+  color: #219653;
+  font-size: 9px;
+  margin-top: 8px;
+}
+
+/* DISCOUNT */
+
+.ww-discount-row strong {
+  color: #219653;
+}
+
+/* TOTAL */
+
+.ww-summary-total {
+  background: #fff5f0;
+  padding: 13px;
+  margin-top: 17px;
+  border-radius: 4px;
+}
+
+.ww-summary-total div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.ww-summary-total span {
+  color: #d94b18;
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.ww-summary-total strong {
+  color: #ff571b;
+  font-size: 20px;
+  font-weight: 950;
+}
+
+.ww-summary-total p {
+  color: #888;
+  font-size: 8px;
+  margin: 6px 0 0;
+  text-align: right;
+}
+
+/* PROCEED BUTTON */
+
+.ww-proceed-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 14px;
+  background: #ff571b;
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ww-proceed-btn:hover {
+  background: #e84912;
+}
+
+.ww-secure-text {
+  color: #999;
+  font-size: 7px;
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* =====================================
+   EMPTY CART
+===================================== */
+
+.ww-empty-cart {
+  background: #fff;
+  padding: 65px 20px;
+  text-align: center;
+  border: 1px solid #eee;
+  border-radius: 6px;
+}
+
+.ww-empty-icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.ww-empty-cart h2 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.ww-empty-cart p {
+  color: #888;
+  font-size: 12px;
+}
+
+.ww-empty-cart button {
+  margin-top: 15px;
+  padding: 13px 22px;
+  background: #ff571b;
+  border: none;
+  color: white;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 850px) {
+  .ww-cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ww-cart-summary {
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .ww-cart-page {
+    padding: 18px 4%;
+  }
+
+  .ww-cart-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ww-cart-heading h1 {
+    font-size: 20px;
+  }
+
+  .ww-cart-bike {
+    grid-template-columns: 1fr;
+  }
+
+  .ww-cart-bike-image {
+    height: 190px;
+  }
+
+  .ww-cart-bike-id {
+    position: static;
+    margin-top: 10px;
+  }
+
+  .ww-cart-date-details {
+    gap: 12px;
+  }
+
+  .ww-cart-benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .ww-cart-bottom-actions {
+    gap: 8px;
+  }
+
+  .ww-cart-bottom-actions button {
+    font-size: 7px;
+  }
+}

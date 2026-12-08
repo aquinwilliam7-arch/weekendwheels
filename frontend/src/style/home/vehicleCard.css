@@ -1,0 +1,77 @@
+
+.ww-bike-card {
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.ww-bike-card:hover {
+  transform: translateY(-5px);
+}
+
+.ww-bike-image {
+  height: 190px;
+  position: relative;
+  background: #eeeeee;
+}
+
+.ww-bike-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ww-bike-category {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: white;
+  padding: 6px 10px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.ww-bike-details {
+  padding: 17px;
+}
+
+.ww-bike-details h3 {
+  font-size: 15px;
+  color: #171717;
+  margin-bottom: 7px;
+}
+
+.ww-bike-type {
+  color: #888888;
+  font-size: 11px;
+  margin-bottom: 17px;
+}
+
+.ww-bike-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ww-bike-bottom strong {
+  font-size: 17px;
+}
+
+.ww-bike-bottom span {
+  font-size: 10px;
+  color: #888888;
+}
+
+.ww-bike-btn {
+  background: #111111;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.ww-bike-btn:hover {
+  background: #ff571b;
+}

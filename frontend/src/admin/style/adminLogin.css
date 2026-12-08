@@ -1,0 +1,168 @@
+
+.admin-login-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  padding: 45px;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.admin-login-logo {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.admin-login-logo h2 {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #171717;
+  margin: 0;
+}
+
+.admin-login-logo span {
+  display: inline-block;
+  margin-top: 7px;
+  color: #ff571b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.admin-login-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.admin-login-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff0e9;
+  color: #ff571b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  margin: 0 auto 15px;
+}
+
+.admin-login-heading h1 {
+  font-size: 27px;
+  color: #222;
+  margin: 0 0 8px;
+}
+
+.admin-login-heading p {
+  font-size: 13px;
+  color: #888;
+  margin: 0;
+}
+
+.admin-form-group {
+  margin-bottom: 22px;
+}
+
+.admin-form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 9px;
+}
+
+.admin-form-group input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.admin-form-group input:focus {
+  border-color: #ff571b;
+}
+
+.admin-password-field {
+  position: relative;
+}
+
+.admin-password-field input {
+  padding-right: 65px;
+}
+
+.admin-password-field button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #ff571b;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.admin-login-submit {
+  width: 100%;
+  height: 49px;
+  background: #ff571b;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.admin-login-submit:hover {
+  background: #e84912;
+}
+
+.admin-login-footer {
+  text-align: center;
+  color: #888;
+  font-size: 11px;
+  margin-top: 28px;
+}
+
+.admin-login-footer span {
+  margin-right: 5px;
+}
+
+.admin-back-home {
+  display: block;
+  margin: 22px auto 0;
+  border: none;
+  background: transparent;
+  color: #555;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.admin-back-home:hover {
+  color: #ff571b;
+}
+
+@media (max-width: 480px) {
+  .admin-login-card {
+    padding: 30px 22px;
+  }
+}

@@ -1,0 +1,136 @@
+/* OTP verification page */
+
+.rl-otp-panel {
+  align-items: center;
+  justify-content: center;
+  padding: 65px 65px;
+}
+
+.rl-otp-panel .rl-badge {
+  align-self: center;
+  margin-bottom: 20px;
+}
+
+.rl-otp-panel .rl-title {
+  width: 100%;
+  text-align: center;
+}
+
+.rl-otp-panel .rl-intro {
+  width: 100%;
+  text-align: center;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+.otp-email {
+  color: #172033;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.rl-otp-panel form {
+  width: 100%;
+  max-width: 390px;
+}
+
+.rl-otp-panel .rl-label {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 13px;
+}
+
+.rl-otp-panel .rl-field {
+  height: 58px;
+  margin-bottom: 20px;
+}
+
+.rl-otp-panel #rl-otp {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 9px;
+}
+
+.rl-otp-panel #rl-otp::placeholder {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.rl-otp-panel .rl-submit {
+  height: 54px;
+}
+
+.otp-resend,
+.otp-back {
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.otp-resend {
+  margin-top: 20px;
+  color: #e94b0b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.otp-resend:hover,
+.otp-back:hover {
+  text-decoration: underline;
+}
+
+.otp-resend:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.otp-back {
+  margin-top: 13px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.otp-success {
+  margin-bottom: 14px;
+  color: #15803d;
+  font-size: 13px;
+  text-align: center;
+}
+
+.rl-otp-panel .rl-error {
+  text-align: center;
+}
+
+.rl-otp-panel .rl-trust {
+  width: 100%;
+  margin-top: 38px;
+}
+
+@media (max-width: 768px) {
+  .rl-otp-panel {
+    padding: 55px 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .rl-otp-panel {
+    padding: 45px 25px;
+  }
+
+  .rl-otp-panel .rl-title {
+    font-size: 26px;
+  }
+
+  .rl-otp-panel form {
+    max-width: 100%;
+  }
+
+  .rl-otp-panel #rl-otp {
+    letter-spacing: 7px;
+  }
+}

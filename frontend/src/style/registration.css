@@ -1,0 +1,422 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap");
+
+/* ===== Weekend Wheels – Rider Registration ===== */
+
+.rr-page {
+  --ink: #131a22;
+  --text: #4b5563;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --orange: #ff5a1f;
+  --orange-dark: #c2410c;
+  --blue-soft: #eef4ff;
+  --blue-line: #dbe6fb;
+  --error: #c0392b;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.rr-page *,
+.rr-page *::before,
+.rr-page *::after {
+  box-sizing: border-box;
+}
+
+/* ---- Header ---- */
+.rr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 32px 64px 0;
+}
+.rr-brand {
+  display: inline-flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--ink);
+  line-height: 1;
+}
+.rr-brand-name {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+}
+.rr-brand-tag {
+  margin-top: 4px;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--text);
+}
+.rr-header-link {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.rr-header-link a {
+  margin-left: 4px;
+  font-weight: 600;
+  color: var(--orange);
+  text-decoration: none;
+}
+.rr-header-link a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Main ---- */
+.rr-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 56px 24px 48px;
+}
+.rr-form-wrap {
+  width: 100%;
+  max-width: 576px;
+  margin: 0 auto;
+}
+
+.rr-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+.rr-eyebrow i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.rr-title {
+  margin: 0 0 10px;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.05;
+  color: var(--ink);
+}
+.rr-intro {
+  margin: 0 0 32px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+/* ---- Fields ---- */
+.rr-group {
+  margin-bottom: 22px;
+}
+.rr-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+  align-items: start;
+}
+.rr-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+.rr-req {
+  color: var(--orange);
+}
+.rr-field {
+  display: flex;
+  align-items: stretch;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.rr-field:focus-within {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.15);
+}
+.rr-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+.rr-field input::placeholder {
+  color: #a3aab5;
+}
+.rr-icon {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  color: var(--muted);
+}
+.rr-icon-btn {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.rr-icon-btn:hover {
+  color: var(--ink);
+}
+.rr-prefix {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  background: var(--blue-soft);
+  border-right: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rr-error {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--error);
+}
+.rr-error-box {
+  margin: 0 0 14px;
+  font-size: 13px;
+}
+
+/* ---- Checkboxes ---- */
+.rr-check {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+}
+.rr-check input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.rr-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #c7ccd4;
+  border-radius: 4px;
+  background: #fff;
+  color: transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+.rr-check input:checked + .rr-box {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+.rr-check input:focus-visible + .rr-box {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.rr-student {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 4px 0 20px;
+  padding: 16px;
+  border: 1px solid var(--blue-line);
+  border-radius: 10px;
+  background: var(--blue-soft);
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.rr-student strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.rr-student-text {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.rr-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+  cursor: pointer;
+}
+.rr-terms a {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* ---- Submit ---- */
+.rr-submit {
+  width: 100%;
+  height: 52px;
+  margin-top: 22px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--orange);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+.rr-submit:hover:not(:disabled) {
+  background: #e84e14;
+}
+.rr-submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* ---- Quick connect ---- */
+.rr-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 18px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.rr-divider::before,
+.rr-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.rr-quick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.rr-quick-btn {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.rr-quick-btn:hover {
+  background: #fafafa;
+  border-color: #cfd4dc;
+}
+
+/* ---- Footer ---- */
+.rr-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 32px;
+  padding: 20px 64px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.rr-footer p {
+  margin: 0;
+}
+.rr-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+.rr-footer p a {
+  font-weight: 600;
+  color: var(--orange);
+}
+.rr-footer a:hover {
+  text-decoration: underline;
+}
+.rr-footer nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.rr-footer nav a {
+  font-weight: 500;
+  color: var(--ink);
+}
+.rr-footer nav i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #c3c8d2;
+}
+
+/* ---- Keyboard focus ---- */
+.rr-page button:focus-visible,
+.rr-page a:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* ---- Small screens ---- */
+@media (max-width: 640px) {
+  .rr-header {
+    padding: 20px 16px 0;
+  }
+  .rr-main {
+    padding: 36px 16px 32px;
+  }
+  .rr-title {
+    font-size: 34px;
+  }
+  .rr-two {
+    grid-template-columns: 1fr;
+  }
+  /* .rr-quick {
+    grid-template-columns: 1fr;
+  } */
+  .rr-footer {
+    padding: 18px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---- Page reset (this project has no index.css) ---- */
+html,
+body {
+  margin: 0;
+}

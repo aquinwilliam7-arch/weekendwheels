@@ -1,0 +1,361 @@
+
+/* =================================
+   ALL BIKES PAGE
+================================= */
+
+.all-bikes-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 5% 70px;
+  background: #f8f8f8;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+/* =================================
+   PAGE HEADING
+================================= */
+
+.all-bikes-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.all-bikes-heading p {
+  color: #ff571b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.all-bikes-heading h1 {
+  color: #171717;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin: 0 0 12px;
+}
+
+.all-bikes-heading span {
+  color: #777;
+  font-size: 13px;
+}
+
+/* =================================
+   MAIN LAYOUT
+================================= */
+
+.all-bikes-layout {
+  display: grid;
+  grid-template-columns: 245px 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* =================================
+   FILTER SIDEBAR
+================================= */
+
+.bike-filters {
+  background: #ffffff;
+  padding: 25px 22px;
+  border: 1px solid #eeeeee;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+}
+
+.filter-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.filter-heading h2 {
+  font-size: 15px;
+  font-weight: 900;
+  color: #222;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.filter-heading button {
+  border: none;
+  background: transparent;
+  color: #ff571b;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-heading button:hover {
+  text-decoration: underline;
+}
+
+/* =================================
+   FILTER GROUPS
+================================= */
+
+.filter-group {
+  padding: 22px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.filter-group:last-child {
+  border-bottom: none;
+}
+
+.filter-group h3 {
+  font-size: 13px;
+  font-weight: 800;
+  color: #222;
+  margin: 0 0 16px;
+}
+
+/* CATEGORY BUTTONS */
+
+.filter-group:not(.price-filter) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.filter-group:not(.price-filter) h3 {
+  align-self: flex-start;
+}
+
+.filter-group:not(.price-filter) button {
+  width: 100%;
+  padding: 11px 12px;
+  margin-bottom: 7px;
+  text-align: left;
+  border: 1px solid transparent;
+  background: #fafafa;
+  color: #555;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.filter-group:not(.price-filter) button:hover {
+  color: #ff571b;
+  border-color: #ff571b;
+}
+
+.filter-group:not(.price-filter) button.selected {
+  background: #fff0ea;
+  border-color: #ff571b;
+  color: #ff571b;
+  font-weight: 800;
+}
+
+/* =================================
+   PRICE FILTER
+================================= */
+
+.price-display {
+  color: #ff571b;
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0 0 20px;
+}
+
+.price-display span {
+  color: #888;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.price-filter label {
+  display: block;
+  color: #666;
+  font-size: 11px;
+  font-weight: 700;
+  margin: 15px 0 8px;
+}
+
+.price-filter input[type="range"] {
+  width: 100%;
+  accent-color: #ff571b;
+  cursor: pointer;
+}
+
+.price-limits {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: #888;
+  font-size: 10px;
+}
+
+/* =================================
+   BIKE RESULTS
+================================= */
+
+.all-bikes-results {
+  min-width: 0;
+}
+
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.results-heading h2 {
+  color: #222;
+  font-size: 21px;
+  font-weight: 900;
+  margin: 0 0 7px;
+}
+
+.results-heading p {
+  color: #888;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* CART AND WISHLIST COUNTS */
+
+.bike-counts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bike-counts span {
+  background: #ffffff;
+  padding: 10px 13px;
+  border: 1px solid #eeeeee;
+  color: #444;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =================================
+   BIKE GRID
+================================= */
+
+.all-bikes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.all-bike-card-wrapper {
+  position: relative;
+  min-width: 0;
+}
+
+/* =================================
+   WISHLIST BUTTON
+================================= */
+
+.bike-wishlist-btn {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #333;
+  font-size: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+  transition: 0.2s ease;
+}
+
+.bike-wishlist-btn:hover {
+  transform: scale(1.08);
+  color: #ff571b;
+}
+
+.bike-wishlist-btn.wishlisted {
+  color: #ff571b;
+}
+
+/* =================================
+   LOADING / ERROR MESSAGES
+================================= */
+
+.bike-message {
+  padding: 35px;
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  background: #ffffff;
+}
+
+.bike-error {
+  padding: 20px;
+  text-align: center;
+  color: #d93025;
+  background: #fff0f0;
+  font-size: 13px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1000px) {
+  .all-bikes-layout {
+    grid-template-columns: 210px 1fr;
+    gap: 20px;
+  }
+
+  .all-bikes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .all-bikes-heading h1 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 700px) {
+  .all-bikes-page {
+    padding: 25px 4% 50px;
+  }
+
+  .all-bikes-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .bike-filters {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .all-bikes-heading {
+    margin-bottom: 30px;
+  }
+
+  .all-bikes-heading h1 {
+    font-size: 25px;
+  }
+
+  .results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .bike-counts {
+    flex-wrap: wrap;
+  }
+
+  .all-bikes-grid {
+    grid-template-columns: 1fr;
+  }
+}

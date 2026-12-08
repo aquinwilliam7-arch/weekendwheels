@@ -1,0 +1,132 @@
+
+/* Verify Reset OTP Page */
+
+.vr-otp-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  background: #f8f8f8;
+}
+
+.vr-otp-panel {
+  width: 100%;
+  max-width: 450px;
+  padding: 45px 35px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.vr-otp-panel h2 {
+  margin-bottom: 15px;
+  color: #222222;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.vr-otp-panel > p {
+  margin-bottom: 30px;
+  color: #777777;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.vr-otp-panel > p strong {
+  color: #333333;
+}
+
+.vr-otp-panel form {
+  display: flex;
+  flex-direction: column;
+}
+
+.vr-otp-panel label {
+  margin-bottom: 10px;
+  color: #333333;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vr-otp-panel input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #dddddd;
+  border-radius: 7px;
+  outline: none;
+  font-size: 18px;
+  letter-spacing: 5px;
+  text-align: center;
+  transition: border-color 0.2s ease;
+}
+
+.vr-otp-panel input:focus {
+  border-color: #f97316;
+}
+
+.vr-otp-panel input::placeholder {
+  color: #aaaaaa;
+  font-size: 14px;
+  letter-spacing: normal;
+}
+
+.vr-otp-panel form button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  border: none;
+  border-radius: 7px;
+  background: #f97316;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.vr-otp-panel form button:hover {
+  background: #ea580c;
+}
+
+.vr-otp-panel form button:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+}
+
+.vr-otp-message {
+  margin-top: 12px;
+  color: #dc2626;
+  font-size: 13px;
+  text-align: center;
+}
+
+.vr-otp-back {
+  display: block;
+  margin: 20px auto 0;
+  padding: 8px 15px;
+  border: none;
+  background: transparent;
+  color: #666666;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.vr-otp-back:hover {
+  color: #f97316;
+}
+
+/* Responsive Design */
+
+@media (max-width: 480px) {
+  .vr-otp-panel {
+    padding: 35px 22px;
+  }
+
+  .vr-otp-panel h2 {
+    font-size: 24px;
+  }
+}
