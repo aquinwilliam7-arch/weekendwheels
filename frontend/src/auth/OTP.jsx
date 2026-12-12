@@ -1,8 +1,8 @@
 
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import "../style/login.css";
-import "../style/OTP.css";
+import { toast } from "react-toastify";
+import { useAuth } from "../context/authContext";
 
 const API_URL = "http://localhost:5000/api/auth";
 
@@ -25,6 +25,7 @@ const ShieldIcon = () => (
 export default function OTP() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const email = location.state?.email || "";
   const purpose = location.state?.purpose || "";
@@ -41,17 +42,23 @@ export default function OTP() {
     setMessage("");
 
     if (!email) {
-      setError("Email not found. Please register or log in again.");
+      const msg = "Email not found. Please register or log in again.";
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
     if (!purpose) {
-      setError("Verification type missing. Please start again.");
+      const msg = "Verification type missing. Please start again.";
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
     if (!/^\d{6}$/.test(otp)) {
-      setError("Please enter a valid 6-digit OTP.");
+      const msg = "Please enter a valid 6-digit OTP.";
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
@@ -62,7 +69,9 @@ export default function OTP() {
     } else if (purpose === "admin") {
       endpoint = "/admin/verify-login-otp";
     } else {
-      setError("Invalid OTP verification type.");
+      const msg = "Invalid OTP verification type.";
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
@@ -84,14 +93,20 @@ export default function OTP() {
       }
 
       if (data.token) {
-        localStorage.setItem("token", data.token);
+        if (purpose === "admin") {
+          localStorage.setItem("adminToken", data.token);
+        } else {
+          login(data.token, data.user);
+        }
       }
 
       if (purpose === "registration") {
         setMessage("Registration successful! Please log in.");
+        toast.success("Registration successful! Please log in.");
 
         setTimeout(() => {
           navigate("/login", {
+            replace: true,
             state: {
               successMessage: "Email verified successfully. You can now log in.",
             },
@@ -99,11 +114,13 @@ export default function OTP() {
         }, 1000);
       } else {
         setMessage("Admin OTP verified successfully!");
-
-        // We will connect the admin dashboard route after checking App.jsx.
+        toast.success("Admin OTP verified successfully!");
+        navigate("/admin/dashboard", { replace: true });
       }
     } catch (err) {
-      setError(err.message || "Something went wrong.");
+      const errMsg = err.message || "Something went wrong.";
+      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setLoading(false);
     }
@@ -114,12 +131,16 @@ export default function OTP() {
     setMessage("");
 
     if (!email) {
-      setError("Email not found. Please start again.");
+      const msg = "Email not found. Please start again.";
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
     if (purpose !== "registration") {
-      setError("Resend is not configured for this verification type.");
+      const msg = "Resend is not configured for this verification type.";
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
@@ -143,47 +164,58 @@ export default function OTP() {
         throw new Error(data.message || "Could not resend OTP.");
       }
 
-      setMessage(data.message || "A new OTP has been sent to your email.");
+      const successMsg = data.message || "A new OTP has been sent to your email.";
+      setMessage(successMsg);
+      toast.success(successMsg);
       setOtp("");
     } catch (err) {
-      setError(err.message || "Could not resend OTP.");
+      const errMsg = err.message || "Could not resend OTP.";
+      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setResending(false);
     }
   };
 
   return (
-    <div className="rl-page">
-      <header className="rl-header">
-        <a href="/" className="rl-brand" aria-label="Weekend Wheels home">
-          <span className="rl-brand-name">WEEKEND WHEELS</span>
-          <span className="rl-brand-tag">RENT. RIDE. EXPLORE.</span>
+    <div className="min-h-screen flex flex-col bg-[#f5f5f6] font-sans text-[#172033]">
+      <header className="h-[85px] min-h-[85px] px-8 max-[600px]:px-[18px] bg-white flex items-center justify-between">
+        <a href="/" className="flex flex-col no-underline text-[#111827]" aria-label="Weekend Wheels home">
+          <span className="text-[21px] font-black tracking-[1px]">WEEKEND WHEELS</span>
+          <span className="text-[7px] tracking-[1.5px] font-bold">RENT. RIDE. EXPLORE.</span>
         </a>
 
-        <div className="rl-support">
+        <div className="flex items-center gap-2 text-xs text-[#64748b] max-[600px]:text-[11px]">
           <span>Need quick assistance?</span>
-          <a href="#support">Support</a>
+          <a href="#support" className="text-[#ea4b0b] no-underline font-bold">Support</a>
         </div>
       </header>
 
-      <main className="rl-main">
-        <section className="rl-panel rl-otp-panel">
-          <span className="rl-badge">EMAIL VERIFICATION</span>
+      <main className="flex-1 min-h-0 flex justify-center items-stretch bg-[#f4f4f5]">
+        <section className="w-full max-w-[560px] max-[768px]:max-w-[520px] max-[600px]:max-w-full min-h-full px-[65px] py-[65px] max-[768px]:px-10 max-[768px]:py-[55px] max-[600px]:px-[25px] max-[600px]:py-[45px] bg-white flex flex-col items-center justify-center">
+          <span className="inline-block self-center px-[13px] py-1.5 rounded-[20px] bg-[#fff0e9] text-[#e84b0b] text-[10px] font-extrabold tracking-[0.5px] mb-5">
+            EMAIL VERIFICATION
+          </span>
 
-          <h1 className="rl-title">VERIFY YOUR EMAIL</h1>
+          <h1 className="w-full text-center text-[34px] max-[768px]:text-[30px] max-[600px]:text-[26px] max-[360px]:text-2xl font-black leading-[1.2] tracking-[-0.7px] mb-3">
+            VERIFY YOUR EMAIL
+          </h1>
 
-          <p className="rl-intro">
+          <p className="w-full text-center text-[#64748b] text-[15px] max-[600px]:text-sm leading-[1.7] mb-[35px]">
             We have sent a 6-digit verification code to:
             <br />
-            <strong className="otp-email">{email || "Your email"}</strong>
+            <strong className="text-[#172033] font-bold [overflow-wrap:anywhere]">{email || "Your email"}</strong>
           </p>
 
-          <form onSubmit={handleVerify} noValidate>
-            <label className="rl-label" htmlFor="rl-otp">
+          <form onSubmit={handleVerify} noValidate className="w-full max-w-[390px] max-[600px]:max-w-full">
+            <label
+              className="block text-center mt-0 mb-[13px] text-[11px] font-extrabold tracking-[0.5px] text-[#263449]"
+              htmlFor="rl-otp"
+            >
               ENTER YOUR OTP
             </label>
 
-            <div className="rl-field">
+            <div className="w-full h-[58px] mb-5 flex items-center border border-[#dce1e8] rounded-lg bg-white transition-[border-color,box-shadow] duration-200 focus-within:border-[#ff571b] focus-within:shadow-[0_0_0_3px_rgba(255,87,27,0.08)]">
               <input
                 id="rl-otp"
                 type="text"
@@ -195,25 +227,26 @@ export default function OTP() {
                 onChange={(e) =>
                   setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))
                 }
+                className="flex-1 min-w-0 w-full h-full px-3.5 border-none outline-none bg-transparent text-[#172033] text-center text-[22px] font-bold tracking-[9px] max-[600px]:tracking-[7px] placeholder:text-[#9aa4b4] placeholder:text-sm placeholder:font-normal placeholder:tracking-[1px]"
                 required
               />
             </div>
 
             {error && (
-              <p className="rl-error" role="alert">
+              <p className="mb-3.5 text-[#dc2626] text-[13px] text-center" role="alert">
                 {error}
               </p>
             )}
 
             {message && (
-              <p className="otp-success" role="status">
+              <p className="mb-3.5 text-[#15803d] text-[13px] text-center" role="status">
                 {message}
               </p>
             )}
 
             <button
               type="submit"
-              className="rl-submit"
+              className="w-full h-[54px] max-[600px]:h-[52px] border-none rounded-lg bg-[#ff571b] text-white text-sm font-extrabold tracking-[0.4px] cursor-pointer transition-[background,transform] duration-200 hover:bg-[#e94b0b] hover:-translate-y-px disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none"
               disabled={loading || resending}
             >
               {loading ? "VERIFYING..." : "VERIFY OTP →"}
@@ -222,7 +255,7 @@ export default function OTP() {
             {purpose === "registration" && (
               <button
                 type="button"
-                className="otp-resend"
+                className="block w-full border-none bg-transparent cursor-pointer font-inherit mt-5 text-[#e94b0b] text-[13px] font-bold hover:underline disabled:opacity-60 disabled:cursor-not-allowed"
                 onClick={handleResend}
                 disabled={resending || loading}
               >
@@ -234,22 +267,22 @@ export default function OTP() {
 
             <button
               type="button"
-              className="otp-back"
+              className="block w-full border-none bg-transparent cursor-pointer font-inherit mt-[13px] text-[#64748b] text-xs hover:underline"
               onClick={() => navigate("/login")}
             >
               Back to login
             </button>
           </form>
 
-          <div className="rl-trust">
-            <span>
+          <div className="w-full mt-[38px] flex items-center justify-center flex-wrap gap-3.5">
+            <span className="flex items-center gap-[5px] text-[#64748b] text-[9px] font-extrabold tracking-[0.3px]">
               <ShieldIcon />
               256-BIT SSL ENCRYPTED
             </span>
 
             <i aria-hidden="true" />
 
-            <span>
+            <span className="flex items-center gap-[5px] text-[#64748b] text-[9px] font-extrabold tracking-[0.3px]">
               <ShieldIcon />
               VERIFIED DMV PARTNER
             </span>
@@ -257,16 +290,16 @@ export default function OTP() {
         </section>
       </main>
 
-      <footer className="rl-footer">
+      <footer className="min-h-12 px-8 py-3 max-[600px]:flex-col max-[600px]:text-center max-[600px]:p-[15px] flex items-center justify-between gap-[15px] bg-white text-[#8490a1] text-[10px]">
         <span>
           © {new Date().getFullYear()} Weekend Wheels Inc. All rights reserved.
           Built for two-wheel wanderers.
         </span>
 
-        <nav aria-label="Footer">
-          <a href="#roadside">Roadside Assist</a>
-          <a href="#terms">Rental Terms</a>
-          <a href="#privacy">Privacy Policy</a>
+        <nav aria-label="Footer" className="flex gap-[18px] max-[600px]:flex-wrap max-[600px]:justify-center">
+          <a href="#roadside" className="text-[#64748b] no-underline hover:text-[#ff571b]">Roadside Assist</a>
+          <a href="#terms" className="text-[#64748b] no-underline hover:text-[#ff571b]">Rental Terms</a>
+          <a href="#privacy" className="text-[#64748b] no-underline hover:text-[#ff571b]">Privacy Policy</a>
         </nav>
       </footer>
     </div>

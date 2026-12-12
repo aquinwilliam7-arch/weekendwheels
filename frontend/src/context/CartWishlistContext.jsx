@@ -1,11 +1,37 @@
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 const CartWishlistContext = createContext();
 
+function readStoredList(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 export function CartWishlistProvider({ children }) {
-  const [cart, setCart] = useState([]);
-  const [wishlist, setWishlist] = useState([]);
+  const [cart, setCart] = useState(() => readStoredList("ww_cart"));
+  const [wishlist, setWishlist] = useState(() => readStoredList("ww_wishlist"));
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("ww_cart", JSON.stringify(cart));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [cart]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("ww_wishlist", JSON.stringify(wishlist));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [wishlist]);
 
   // ADD TO CART
   const addToCart = (bike) => {
@@ -27,6 +53,11 @@ export function CartWishlistProvider({ children }) {
     setCart((previousCart) =>
       previousCart.filter((item) => item._id !== bikeId)
     );
+  };
+
+  // CLEAR CART
+  const clearCart = () => {
+    setCart([]);
   };
 
   // ADD OR REMOVE FROM WISHLIST
@@ -53,6 +84,7 @@ export function CartWishlistProvider({ children }) {
         wishlist,
         addToCart,
         removeFromCart,
+        clearCart,
         toggleWishlist,
       }}
     >

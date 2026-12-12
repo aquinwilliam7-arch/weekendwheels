@@ -1,9 +1,9 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import VehicleCard from "./vehicleCard";
 import { useCartWishlist } from "../context/CartWishlistContext";
-import "../style/home/fleet.css";
 
 export default function Fleet() {
   const [bikes, setBikes] = useState([]);
@@ -40,25 +40,30 @@ export default function Fleet() {
   }, []);
 
   const handleAddToCart = (bike) => {
+    if (bike.isAvailable === false) {
+      toast.warning(`${bike.name} is currently unavailable.`);
+      return;
+    }
+
     const alreadyAdded = cart.some(
       (item) => item._id === bike._id
     );
 
     if (alreadyAdded) {
-      alert("This bike is already in your cart!");
+      toast.warning("This bike is already in your cart!");
       return;
     }
 
     addToCart(bike);
-    alert(`${bike.name} added to cart!`);
+    toast.success(`${bike.name} added to cart!`);
   };
 
   return (
-    <section className="ww-fleet">
+    <section className="w-full px-[7%] pt-[55px] pb-[45px] max-[750px]:px-[5%] max-[750px]:py-10 bg-[#f7f7f5]">
 
       {/* Keep your existing section heading and design */}
 
-      <div className="ww-fleet-grid">
+      <div className="grid grid-cols-3 max-[750px]:grid-cols-1 gap-5">
         {loading && <p>Loading bikes...</p>}
 
         {error && <p>{error}</p>}
@@ -75,7 +80,7 @@ export default function Fleet() {
       </div>
 
       <button
-        className="ww-view-all"
+        className="bg-white border border-[#eeeeee] px-[17px] py-3 text-[10px] cursor-pointer mt-5"
         onClick={() => navigate("/bikes")}
       >
         View all rides ↗

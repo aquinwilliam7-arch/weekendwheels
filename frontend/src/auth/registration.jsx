@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../style/registration.css";
+import { toast } from "react-toastify";
 
 /* ---------- Icons ---------- */
 const Icon = ({ children, size = 18, strokeWidth = 1.8 }) => (
@@ -84,15 +84,18 @@ const CheckMark = () => (
 /* ---------- Field Component ---------- */
 function Field({ label, htmlFor, error, children }) {
   return (
-    <div className="rr-group">
-      <label className="rr-label" htmlFor={htmlFor}>
-        {label} <span className="rr-req">*</span>
+    <div className="mb-[22px]">
+      <label
+        className="block mb-2 text-[10px] font-bold tracking-[0.06em] text-[#4b5563]"
+        htmlFor={htmlFor}
+      >
+        {label} <span className="text-[#ff5a1f]">*</span>
       </label>
 
       {children}
 
       {error && (
-        <p className="rr-error" role="alert">
+        <p className="mt-1.5 text-xs text-[#c0392b]" role="alert">
           {error}
         </p>
       )}
@@ -253,6 +256,7 @@ export default function Registration() {
       }
 
       if (data.success && data.requiresOTP) {
+        toast.success("Account created! Please verify the OTP sent to your email.");
         navigate("/otp", {
           state: {
             email: form.email.trim(),
@@ -263,47 +267,71 @@ export default function Registration() {
         return;
       }
 
-      setServerError(
+      const fallbackMsg =
         data.message ||
-          "Registration completed, but OTP was not requested."
-      );
+        "Registration completed, but OTP was not requested.";
+      setServerError(fallbackMsg);
+      toast.info(fallbackMsg);
     } catch (err) {
       console.error("Registration error:", err);
 
-      setServerError(
-        err.message || "Something went wrong. Try again."
-      );
+      const errMsg = err.message || "Something went wrong. Try again.";
+      setServerError(errMsg);
+      toast.error(errMsg);
     } finally {
       setLoading(false);
     }
   };
 
   /* ---------- UI ---------- */
+  const fieldClass =
+    "flex items-stretch h-12 border border-[#e5e7eb] rounded-[10px] bg-white overflow-hidden transition-[border-color,box-shadow] duration-150 focus-within:border-[#ff5a1f] focus-within:shadow-[0_0_0_3px_rgba(255,90,31,0.15)]";
+  const inputClass =
+    "flex-1 min-w-0 border-0 outline-0 bg-transparent px-3.5 font-[inherit] text-sm text-[#131a22] placeholder:text-[#a3aab5]";
+  const iconClass = "flex items-center px-3.5 text-[#6b7280]";
+
   return (
-    <div className="rr-page">
-      <header className="rr-header">
-        <a href="/" className="rr-brand" aria-label="Weekend Wheels home">
-          <span className="rr-brand-name">WEEKEND WHEELS</span>
-          <span className="rr-brand-tag">RENT. RIDE. EXPLORE.</span>
+    <div className="min-h-screen flex flex-col bg-white text-[#131a22] font-inter [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-[#ff5a1f] [&_button:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-[#ff5a1f] [&_a:focus-visible]:outline-offset-2">
+      <header className="flex items-center justify-between gap-4 px-16 pt-8 max-[640px]:px-4 max-[640px]:pt-5">
+        <a
+          href="/"
+          className="inline-flex flex-col no-underline text-[#131a22] leading-none"
+          aria-label="Weekend Wheels home"
+        >
+          <span className="font-oswald font-bold text-[28px] tracking-[0.04em]">
+            WEEKEND WHEELS
+          </span>
+          <span className="mt-1 text-[8px] font-semibold tracking-[0.22em] text-[#4b5563]">
+            RENT. RIDE. EXPLORE.
+          </span>
         </a>
 
-        <p className="rr-header-link">
-          Already a rider? <a href="/login">Log In</a>
+        <p className="m-0 text-[13px] text-[#6b7280]">
+          Already a rider?{" "}
+          <a
+            href="/login"
+            className="ml-1 font-semibold text-[#ff5a1f] no-underline hover:underline"
+          >
+            Log In
+          </a>
         </p>
       </header>
 
-      <main className="rr-main">
-        <section className="rr-form-wrap" aria-labelledby="rr-title">
-          <p className="rr-eyebrow">
-            <i aria-hidden="true" />
+      <main className="flex-1 flex justify-center px-6 pt-14 pb-12 max-[640px]:px-4 max-[640px]:pt-9 max-[640px]:pb-8">
+        <section className="w-full max-w-[576px] mx-auto" aria-labelledby="rr-title">
+          <p className="flex items-center gap-2 mb-2.5 text-[10px] font-bold tracking-[0.08em] text-[#131a22]">
+            <i aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#ff5a1f]" />
             NEW RIDER ONBOARDING
           </p>
 
-          <h1 id="rr-title" className="rr-title">
+          <h1
+            id="rr-title"
+            className="mb-2.5 font-oswald font-bold text-[44px] max-[640px]:text-[34px] leading-[1.05] text-[#131a22]"
+          >
             CREATE YOUR RIDER ACCOUNT
           </h1>
 
-          <p className="rr-intro">
+          <p className="mb-8 text-[15px] text-[#4b5563]">
             Join thousands of riders escaping the routine every weekend.
           </p>
 
@@ -314,7 +342,7 @@ export default function Registration() {
               htmlFor="rr-fullName"
               error={errors.fullName}
             >
-              <div className="rr-field">
+              <div className={fieldClass}>
                 <input
                   id="rr-fullName"
                   name="fullName"
@@ -323,22 +351,23 @@ export default function Registration() {
                   placeholder="e.g. Vikram Malhotra"
                   value={form.fullName}
                   onChange={handleChange}
+                  className={inputClass}
                 />
 
-                <span className="rr-icon">
+                <span className={iconClass}>
                   <UserIcon />
                 </span>
               </div>
             </Field>
 
             {/* Email + Phone */}
-            <div className="rr-two">
+            <div className="grid grid-cols-2 max-[640px]:grid-cols-1 gap-x-5 items-start">
               <Field
                 label="EMAIL ADDRESS"
                 htmlFor="rr-email"
                 error={errors.email}
               >
-                <div className="rr-field">
+                <div className={fieldClass}>
                   <input
                     id="rr-email"
                     name="email"
@@ -347,9 +376,10 @@ export default function Registration() {
                     placeholder="rider@domain.com"
                     value={form.email}
                     onChange={handleChange}
+                    className={inputClass}
                   />
 
-                  <span className="rr-icon">
+                  <span className={iconClass}>
                     <MailIcon />
                   </span>
                 </div>
@@ -360,8 +390,10 @@ export default function Registration() {
                 htmlFor="rr-phone"
                 error={errors.phone}
               >
-                <div className="rr-field">
-                  <span className="rr-prefix">+91</span>
+                <div className={fieldClass}>
+                  <span className="flex items-center px-3.5 bg-[#eef4ff] border-r border-[#e5e7eb] text-[13px] font-semibold text-[#131a22]">
+                    +91
+                  </span>
 
                   <input
                     id="rr-phone"
@@ -372,19 +404,20 @@ export default function Registration() {
                     placeholder="98765 43210"
                     value={form.phone}
                     onChange={handleChange}
+                    className={inputClass}
                   />
                 </div>
               </Field>
             </div>
 
             {/* DOB + Licence */}
-            <div className="rr-two">
+            <div className="grid grid-cols-2 max-[640px]:grid-cols-1 gap-x-5 items-start">
               <Field
                 label="DATE OF BIRTH"
                 htmlFor="rr-dob"
                 error={errors.dob}
               >
-                <div className="rr-field">
+                <div className={fieldClass}>
                   <input
                     id="rr-dob"
                     name="dob"
@@ -395,9 +428,10 @@ export default function Registration() {
                     maxLength={10}
                     value={form.dob}
                     onChange={handleChange}
+                    className={inputClass}
                   />
 
-                  <span className="rr-icon">
+                  <span className={iconClass}>
                     <CalendarIcon />
                   </span>
                 </div>
@@ -408,7 +442,7 @@ export default function Registration() {
                 htmlFor="rr-licence"
                 error={errors.licence}
               >
-                <div className="rr-field">
+                <div className={fieldClass}>
                   <input
                     id="rr-licence"
                     name="licence"
@@ -416,9 +450,10 @@ export default function Registration() {
                     placeholder="E.G. DL-0420180012345"
                     value={form.licence}
                     onChange={handleChange}
+                    className={inputClass}
                   />
 
-                  <span className="rr-icon">
+                  <span className={iconClass}>
                     <IdIcon />
                   </span>
                 </div>
@@ -426,13 +461,13 @@ export default function Registration() {
             </div>
 
             {/* Passwords */}
-            <div className="rr-two">
+            <div className="grid grid-cols-2 max-[640px]:grid-cols-1 gap-x-5 items-start">
               <Field
                 label="PASSWORD"
                 htmlFor="rr-password"
                 error={errors.password}
               >
-                <div className="rr-field">
+                <div className={fieldClass}>
                   <input
                     id="rr-password"
                     name="password"
@@ -441,11 +476,12 @@ export default function Registration() {
                     placeholder="Min. 8 characters"
                     value={form.password}
                     onChange={handleChange}
+                    className={inputClass}
                   />
 
                   <button
                     type="button"
-                    className="rr-icon rr-icon-btn"
+                    className={`${iconClass} border-0 bg-transparent cursor-pointer hover:text-[#131a22]`}
                     onClick={() =>
                       setShowPassword((s) => !s)
                     }
@@ -463,7 +499,7 @@ export default function Registration() {
                 htmlFor="rr-confirm"
                 error={errors.confirmPassword}
               >
-                <div className="rr-field">
+                <div className={fieldClass}>
                   <input
                     id="rr-confirm"
                     name="confirmPassword"
@@ -472,11 +508,12 @@ export default function Registration() {
                     placeholder="Re-enter password"
                     value={form.confirmPassword}
                     onChange={handleChange}
+                    className={inputClass}
                   />
 
                   <button
                     type="button"
-                    className="rr-icon rr-icon-btn"
+                    className={`${iconClass} border-0 bg-transparent cursor-pointer hover:text-[#131a22]`}
                     onClick={() =>
                       setShowConfirm((s) => !s)
                     }
@@ -491,24 +528,28 @@ export default function Registration() {
             </div>
 
             {/* Student Privileges */}
-            <label className="rr-student">
-              <span className="rr-check">
+            <label className="flex items-start gap-3 mt-1 mb-5 p-4 border border-[#dbe6fb] rounded-[10px] bg-[#eef4ff] text-[13px] text-[#131a22] cursor-pointer">
+              <span className="relative flex-none inline-flex">
                 <input
                   type="checkbox"
                   name="student"
                   checked={form.student}
                   onChange={handleChange}
+                  className="peer absolute inset-0 w-full h-full m-0 opacity-0 cursor-pointer"
                 />
 
-                <span className="rr-box" aria-hidden="true">
+                <span
+                  className="inline-flex items-center justify-center w-[18px] h-[18px] border-[1.5px] border-[#c7ccd4] rounded bg-white text-transparent transition-[background,border-color] duration-150 peer-checked:bg-[#ff5a1f] peer-checked:border-[#ff5a1f] peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-[#ff5a1f] peer-focus-visible:outline-offset-2"
+                  aria-hidden="true"
+                >
                   <CheckMark />
                 </span>
               </span>
 
               <span>
-                <strong>Apply Student Rider Privileges</strong>
+                <strong className="block mb-1 font-semibold">Apply Student Rider Privileges</strong>
 
-                <span className="rr-student-text">
+                <span className="block text-xs leading-[1.5] text-[#4b5563]">
                   I currently hold a valid student or university ID.
                   (You can upload your student ID on the verification
                   step to redeem the 15% discount).
@@ -517,36 +558,40 @@ export default function Registration() {
             </label>
 
             {/* Terms */}
-            <label className="rr-terms">
-              <span className="rr-check">
+            <label className="flex items-start gap-3 mb-1.5 text-[13px] leading-[1.5] text-[#4b5563] cursor-pointer">
+              <span className="relative flex-none inline-flex">
                 <input
                   type="checkbox"
                   name="agree"
                   checked={form.agree}
                   onChange={handleChange}
+                  className="peer absolute inset-0 w-full h-full m-0 opacity-0 cursor-pointer"
                 />
 
-                <span className="rr-box" aria-hidden="true">
+                <span
+                  className="inline-flex items-center justify-center w-[18px] h-[18px] border-[1.5px] border-[#c7ccd4] rounded bg-white text-transparent transition-[background,border-color] duration-150 peer-checked:bg-[#ff5a1f] peer-checked:border-[#ff5a1f] peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-[#ff5a1f] peer-focus-visible:outline-offset-2"
+                  aria-hidden="true"
+                >
                   <CheckMark />
                 </span>
               </span>
 
               <span>
-                I agree to the <a href="#terms">Terms &amp; Conditions</a>,{" "}
-                <a href="#cancellation">Cancellation Policy</a>, and{" "}
-                <a href="#privacy">Privacy Policy</a>.
+                I agree to the <a href="#terms" className="font-semibold text-[#131a22] underline">Terms &amp; Conditions</a>,{" "}
+                <a href="#cancellation" className="font-semibold text-[#131a22] underline">Cancellation Policy</a>, and{" "}
+                <a href="#privacy" className="font-semibold text-[#131a22] underline">Privacy Policy</a>.
               </span>
             </label>
 
             {errors.agree && (
-              <p className="rr-error" role="alert">
+              <p className="mt-1.5 text-xs text-[#c0392b]" role="alert">
                 {errors.agree}
               </p>
             )}
 
             {/* Server Error */}
             {serverError && (
-              <p className="rr-error rr-error-box" role="alert">
+              <p className="mb-3.5 text-[13px] text-[#c0392b]" role="alert">
                 {serverError}
               </p>
             )}
@@ -554,7 +599,7 @@ export default function Registration() {
             {/* Submit */}
             <button
               type="submit"
-              className="rr-submit"
+              className="w-full h-[52px] mt-[22px] border-0 rounded-[10px] bg-[#ff5a1f] text-white font-[inherit] text-[13px] font-semibold tracking-[0.08em] cursor-pointer transition-[background,opacity] duration-150 hover:not-disabled:bg-[#e84e14] disabled:opacity-70 disabled:cursor-progress"
               disabled={loading}
             >
               {loading ? "CREATING ACCOUNT…" : "CREATE ACCOUNT →"}
@@ -563,17 +608,20 @@ export default function Registration() {
         </section>
       </main>
 
-      <footer className="rr-footer">
-        <p>
-          Already have an account? <a href="/login">Log In</a>
+      <footer className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2.5 px-16 py-5 max-[640px]:px-4 max-[640px]:py-[18px] max-[640px]:flex-col max-[640px]:items-start border-t border-[#e5e7eb] text-xs text-[#6b7280]">
+        <p className="m-0">
+          Already have an account?{" "}
+          <a href="/login" className="font-semibold text-[#ff5a1f] no-underline hover:underline">
+            Log In
+          </a>
         </p>
 
-        <nav aria-label="Footer">
-          <a href="#safety">Safety Rules</a>
-          <i aria-hidden="true" />
-          <a href="#support">Support Desk</a>
-          <i aria-hidden="true" />
-          <a href="#docs">Fleet Docs</a>
+        <nav aria-label="Footer" className="flex items-center gap-3.5">
+          <a href="#safety" className="font-medium text-[#131a22] no-underline hover:underline">Safety Rules</a>
+          <i aria-hidden="true" className="w-[3px] h-[3px] rounded-full bg-[#c3c8d2]" />
+          <a href="#support" className="font-medium text-[#131a22] no-underline hover:underline">Support Desk</a>
+          <i aria-hidden="true" className="w-[3px] h-[3px] rounded-full bg-[#c3c8d2]" />
+          <a href="#docs" className="font-medium text-[#131a22] no-underline hover:underline">Fleet Docs</a>
         </nav>
       </footer>
     </div>

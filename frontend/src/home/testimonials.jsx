@@ -1,6 +1,4 @@
 
-import "../style/home/testimonials.css";
-
 const reviews = [
   {
     initial: "A",
@@ -22,31 +20,43 @@ const reviews = [
 
 export default function Testimonials() {
   return (
-    <section className="ww-testimonials">
-      <div className="ww-testimonials-heading">
+    <section className="w-full px-[7%] py-[50px] bg-[#f7f7f5]">
+      <div className="flex max-[700px]:flex-col justify-between items-center max-[700px]:items-start max-[700px]:gap-3 mb-[25px]">
         <div>
-          <p>✦ REAL RIDES. REAL STORIES.</p>
-          <h2>LESS SCROLLING. MORE STORIES.</h2>
+          <p className="text-[#ff571b] text-[9px] font-extrabold tracking-[1.5px] mb-3">
+            ✦ REAL RIDES. REAL STORIES.
+          </p>
+          <h2 className="text-[25px] max-[700px]:text-xl font-black text-[#111111]">
+            LESS SCROLLING. MORE STORIES.
+          </h2>
         </div>
 
-        <span>Good weekends are made to be shared.</span>
+        <span className="text-[10px] text-[#888888]">
+          Good weekends are made to be shared.
+        </span>
       </div>
 
-      <div className="ww-testimonials-grid">
+      <div className="grid grid-cols-2 max-[700px]:grid-cols-1 gap-5">
         {reviews.map((review) => (
-          <div className="ww-review-card" key={review.initial}>
-            <div className="ww-review-stars">★★★★★</div>
+          <div className="bg-white p-[22px] border border-[#eeeeee]" key={review.initial}>
+            <div className="text-[#ff571b] text-[13px] tracking-[2px] mb-[15px]">
+              ★★★★★
+            </div>
 
-            <p className="ww-review-text">
+            <p className="text-xs leading-[1.8] text-[#333333] min-h-[55px]">
               "{review.review}"
             </p>
 
-            <div className="ww-review-person">
-              <div className="ww-review-avatar">{review.initial}</div>
+            <div className="flex items-center gap-3 mt-5 border-t border-[#eeeeee] pt-[15px]">
+              <div className="w-[30px] h-[30px] rounded-full bg-[#eeeeea] flex justify-center items-center text-xs font-extrabold">
+                {review.initial}
+              </div>
 
               <div>
-                <h3>{review.name} · {review.location}</h3>
-                <span>{review.bike}</span>
+                <h3 className="text-[10px] font-bold mb-[5px]">
+                  {review.name} · {review.location}
+                </h3>
+                <span className="text-[9px] text-[#888888]">{review.bike}</span>
               </div>
             </div>
           </div>

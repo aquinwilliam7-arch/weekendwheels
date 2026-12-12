@@ -14,10 +14,15 @@ const otpSchema = new mongoose.Schema({
   },
 
   purpose: {
-    type: String,
-    enum: ["registration", "login", "forgot-password"],
-    required: true,
-  },
+  type: String,
+  enum: [
+    "registration",
+    "login",
+    "forgot-password",
+    "admin-forgot-password",
+  ],
+  required: true,
+},
 
   expiresAt: {
     type: Date,
@@ -34,6 +39,7 @@ const otpSchema = new mongoose.Schema({
     default: Date.now,
     expires: 300,
   },
+  
 });
 
 module.exports = mongoose.model("OTP", otpSchema);

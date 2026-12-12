@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import "../style/password/resetPassword.css";
+import { toast } from "react-toastify";
 
 const API_URL = "http://localhost:5000/api/auth";
 
@@ -21,17 +21,23 @@ export default function ResetPassword() {
     e.preventDefault();
 
     if (!email || !otp) {
-      setMessage("Please verify your OTP first");
+      const msg = "Please verify your OTP first";
+      setMessage(msg);
+      toast.error(msg);
       return;
     }
 
     if (newPassword.length < 8) {
-      setMessage("Password must contain at least 8 characters");
+      const msg = "Password must contain at least 8 characters";
+      setMessage(msg);
+      toast.error(msg);
       return;
     }
 
     if (newPassword !== confirmPassword) {
-      setMessage("Passwords do not match");
+      const msg = "Passwords do not match";
+      setMessage(msg);
+      toast.error(msg);
       return;
     }
 
@@ -57,25 +63,34 @@ export default function ResetPassword() {
         throw new Error(data.message || "Password reset failed");
       }
 
-      alert("Password reset successfully!");
-
+      toast.success("Password reset successfully!");
       navigate("/login");
     } catch (error) {
       setMessage(error.message);
+      toast.error(error.message);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="rp-page">
-      <div className="rp-panel">
-        <h2>Reset Password</h2>
+    <div className="min-h-screen flex items-center justify-center px-5 py-[30px] bg-[#f8f8f8]">
+      <div className="w-full max-w-[450px] px-[35px] py-[45px] max-[480px]:px-[22px] max-[480px]:py-[35px] bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
+        <h2 className="mb-3 text-[#222222] text-[28px] max-[480px]:text-2xl font-bold text-center">
+          Reset Password
+        </h2>
 
-        <p>Create a new password for your account.</p>
+        <p className="mb-[30px] text-[#777777] text-sm leading-[1.6] text-center">
+          Create a new password for your account.
+        </p>
 
-        <form onSubmit={handleResetPassword}>
-          <label htmlFor="new-password">New Password</label>
+        <form onSubmit={handleResetPassword} className="flex flex-col">
+          <label
+            htmlFor="new-password"
+            className="mb-[10px] text-[#333333] text-sm font-semibold"
+          >
+            New Password
+          </label>
 
           <input
             id="new-password"
@@ -83,9 +98,13 @@ export default function ResetPassword() {
             placeholder="Enter new password"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
+            className="w-full mb-[22px] px-4 py-3.5 border border-[#dddddd] rounded-[7px] outline-none text-sm transition-[border-color] duration-200 focus:border-[#f97316] placeholder:text-[#aaaaaa]"
           />
 
-          <label htmlFor="confirm-password">
+          <label
+            htmlFor="confirm-password"
+            className="mb-[10px] text-[#333333] text-sm font-semibold"
+          >
             Confirm Password
           </label>
 
@@ -95,18 +114,27 @@ export default function ResetPassword() {
             placeholder="Confirm new password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
+            className="w-full mb-[22px] px-4 py-3.5 border border-[#dddddd] rounded-[7px] outline-none text-sm transition-[border-color] duration-200 focus:border-[#f97316] placeholder:text-[#aaaaaa]"
           />
 
-          {message && <p className="rp-message">{message}</p>}
+          {message && (
+            <p className="mb-[15px] text-[#dc2626] text-[13px] text-center">
+              {message}
+            </p>
+          )}
 
-          <button type="submit" disabled={loading}>
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full mt-[5px] p-3.5 border-none rounded-[7px] bg-[#f97316] text-white text-[15px] font-semibold cursor-pointer transition-colors duration-200 hover:bg-[#ea580c] disabled:bg-[#cccccc] disabled:cursor-not-allowed"
+          >
             {loading ? "Updating..." : "Reset Password"}
           </button>
         </form>
 
         <button
           type="button"
-          className="rp-back"
+          className="block mx-auto mt-5 px-[15px] py-2 border-none bg-transparent text-[#666666] text-sm cursor-pointer hover:text-[#f97316]"
           onClick={() => navigate("/login")}
         >
           Back to Login

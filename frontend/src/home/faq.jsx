@@ -1,6 +1,5 @@
 
 import { useState } from "react";
-import "../style/home/faq.css";
 
 const questions = [
   {
@@ -39,38 +38,44 @@ export default function FAQ() {
   const [activeIndex, setActiveIndex] = useState(null);
 
   return (
-    <section className="ww-faq">
-      <div className="ww-faq-intro">
-        <p className="ww-faq-label">✦ EVERYTHING YOU NEED TO KNOW</p>
-        <h2>
+    <section className="w-full px-[7%] py-[60px] max-[700px]:px-[6%] max-[700px]:py-10 bg-white grid grid-cols-[38%_62%] max-[700px]:grid-cols-1 gap-[45px] max-[700px]:gap-[30px]">
+      <div>
+        <p className="text-[#ff571b] text-[9px] font-extrabold tracking-[1.5px] mb-[17px]">
+          ✦ EVERYTHING YOU NEED TO KNOW
+        </p>
+        <h2 className="text-[27px] max-[700px]:text-[23px] leading-[1.2] font-black mb-[18px]">
           GOOD QUESTIONS.
           <br />
           STRAIGHT ANSWERS.
         </h2>
-        <p>
+        <p className="text-[11px] text-[#777777] leading-[1.8] max-w-[300px] mb-5">
           A few quick details before your next adventure.
           No hidden surprises, just clear answers.
         </p>
-        <span>Still curious? Get in touch ↗</span>
+        <span className="text-[#ff571b] text-[10px] font-bold">
+          Still curious? Get in touch ↗
+        </span>
       </div>
 
-      <div className="ww-faq-list">
+      <div>
         {questions.map((item, index) => (
-          <div className="ww-faq-item" key={index}>
+          <div className="border-b border-[#eeeeee]" key={index}>
             <button
-              className="ww-faq-question"
+              className="w-full py-4 bg-transparent border-none flex justify-between items-center text-left text-[11px] font-semibold cursor-pointer text-[#222222]"
               onClick={() =>
                 setActiveIndex(activeIndex === index ? null : index)
               }
             >
               <span>{item.question}</span>
-              <span className="ww-faq-icon">
+              <span className="text-[17px] font-normal ml-[15px]">
                 {activeIndex === index ? "−" : "+"}
               </span>
             </button>
 
             {activeIndex === index && (
-              <p className="ww-faq-answer">{item.answer}</p>
+              <p className="text-[11px] text-[#777777] leading-[1.8] pb-[15px] pr-[25px]">
+                {item.answer}
+              </p>
             )}
           </div>
         ))}

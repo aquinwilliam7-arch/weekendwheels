@@ -25,6 +25,7 @@ const protect = async (req, res, next) => {
     }
 
     req.user = user;
+    req.authScope = decoded.scope || null;
     next();
   } catch (error) {
     return res.status(401).json({
@@ -35,7 +36,7 @@ const protect = async (req, res, next) => {
 
 // Check whether the logged-in user is an admin
 const adminOnly = (req, res, next) => {
-  if (!req.user || req.user.role !== "admin") {
+  if (!req.user || req.user.role !== "admin" || req.authScope === "rider") {
     return res.status(403).json({
       message: "Access denied. Admin only.",
     });

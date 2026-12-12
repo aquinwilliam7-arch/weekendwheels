@@ -40,7 +40,8 @@ const userSchema = new mongoose.Schema(
     // Password
     password: {
       type: String,
-      required: true,
+      required: false,
+      default: null,
     },
 
     // Email Verification
@@ -91,6 +92,34 @@ const userSchema = new mongoose.Schema(
     resetTokenExpires: {
       type: Date,
       default: null,
+    },
+
+    googleId: {
+      type: String,
+      unique: true,
+      sparse: true,
+    },
+
+    profileImage: {
+      type: String,
+      default: null,
+    },
+
+    profileImagePublicId: {
+      type: String,
+      default: null,
+      select: false,
+    },
+
+    avatar: {
+      type: String,
+      default: null,
+    },
+
+    avatarPublicId: {
+      type: String,
+      default: null,
+      select: false,
     },
   },
   {
